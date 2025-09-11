@@ -1,11 +1,11 @@
-import requests  #biblioteca requests faz as requisiçoes pelo http
+import requests  
 import csv
 import pandas as pd #importação da biblioteca pandas 
 import matplotlib.pyplot as plt #importação da biblioteca matplotlib
 
 url = 'https://jsonplaceholder.typicode.com/comments' #essa api não tem key, boa para treino de manipular dados
 
-response = requests.get(url) #faz a requisição GET para a URL fornecida
+response = requests.get(url) 
 comments = response.json() 
 
 '''posso usar pandas para organizar os arquivos,
@@ -29,23 +29,7 @@ try:
 
         df = df.sort_values(by=['postId', 'id']) #ordena o arquivo csv pelas colunas postId e id
         df.to_csv('comments.csv', index=False) #salva o arquivo csv limpo e ordenado
-
-#estatisticas 
-    #quantidade de comentarios por postId
-        #value counts conta a quantidade de vezes que cada valor aparece na coluna
-        quantidade_postId = df['postId'].value_counts()
-
-    #contas de emails que so aparecem uma vez
-        emails_unicos = df['email'].value_counts()
-        #filtragem dos emails que aparecem apenas uma vez
-        #count conta a quantidade de emails que so aparecem uma vez
-        emails_que_aparecem_uma_vez = emails_unicos[emails_unicos == 1].count()
-
-    #contas de email que mais aparece
-        #idxmax retorna o email que mais aparece no arquivo
-        email_mais_frequente = df['email'].value_counts().idxmax()
-
-       
+   
     print("==============================================")
     print("======= arquivo csv criado com sucesso =======")
     print("==============================================")
