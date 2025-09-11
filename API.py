@@ -17,7 +17,7 @@ try:
         colunas = ["postId", "id", "name", "email", "body"] #define as colunas do csv
         writer = csv.DictWriter(arquivo, fieldnames=colunas) #cria o objeto writer para escrever no arquivo csv
         writer.writeheader() #escreve o cabeçalho do csv
-        writer.writerows(comments) #escreve as linhas do csv com os dados do json
+        writer.writerows(comments) 
 
 #Aqui começo a  usar pandas para organizar o arquivo 
 #bruto que foi recebido a cima
@@ -30,20 +30,22 @@ try:
         df = df.sort_values(by=['postId', 'id']) #ordena o arquivo csv pelas colunas postId e id
         df.to_csv('comments.csv', index=False) #salva o arquivo csv limpo e ordenado
 
-        #head é uma forma de delimitar a quantidade de linhas que quero ver, já que esse trabalho apresenta 
-        #muitos dados fica dificil visualizar sem esse delimitador
+#estatisticas 
+    #quantidade de comentarios por postId
+        #value counts conta a quantidade de vezes que cada valor aparece na coluna
+        quantidade_postId = df['postId'].value_counts()
 
-        df['email'].value_counts().head(10).plot(kind='bar') #gráfico de barras com a contagem de emails
-        plt.title('Contagem de Emails que se repetem') #aqui entra o titulo do grafico
-        
-        #para a criação do gráfico entra em eixos x e y, estilo grafico de 
-        plt.xlabel('Contagem') #eixo x do grafico
-        plt.ylabel('Email') #eixo y do grafico
-        plt.xticks(rotation=45) 
-        plt.tight_layout() 
-        plt.savefig('contagem_emails.png') #salva o gráfico como imagem
-        plt.clf() #limpa a figura atual
+    #contas de emails que so aparecem uma vez
+        emails_unicos = df['email'].value_counts()
+        #filtragem dos emails que aparecem apenas uma vez
+        #count conta a quantidade de emails que so aparecem uma vez
+        emails_que_aparecem_uma_vez = emails_unicos[emails_unicos == 1].count()
 
+    #contas de email que mais aparece
+        #idxmax retorna o email que mais aparece no arquivo
+        email_mais_frequente = df['email'].value_counts().idxmax()
+
+       
     print("==============================================")
     print("======= arquivo csv criado com sucesso =======")
     print("==============================================")
@@ -53,6 +55,6 @@ except UnicodeDecodeError:
 
 '''
 Posso tirar como estatistica quantos emails se reperem 
-quantos são unicos
+quantos aparecem apenas uma vez
 quantas vezes aparece o cada postid
 '''
