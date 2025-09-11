@@ -1,7 +1,7 @@
 import requests  
 import csv
 import pandas as pd #importação da biblioteca pandas 
-import matplotlib.pyplot as plt #importação da biblioteca matplotlib
+import time
 
 url = 'https://jsonplaceholder.typicode.com/comments' #essa api não tem key, boa para treino de manipular dados
 
@@ -11,6 +11,9 @@ comments = response.json()
 '''posso usar pandas para organizar os arquivos,
 então vou fazer uma requisição, transformar em csv
 ai sim passar pro pandas fazer a organização'''
+
+#biblioteca time faz a medição do tempo levado para a execução e o save dos arquivos
+inicio = time.time()
 
 try:
     with open('comments.csv', mode='w', newline='', encoding='utf-8') as arquivo:
@@ -32,10 +35,15 @@ try:
    
     print("==============================================")
     print("======= arquivo csv criado com sucesso =======")
-    print("==============================================")
+    print("==============================================\n")
 
 except UnicodeDecodeError:
     print("Erro: problema na codificação do arquivo")
+
+#time.time pega o tempo atual em segundos
+final = time.time()
+print("Tempo de execução: {} segundos".format(final - inicio)) #pega o tempo final e subtrai pelo tempo inicial para chegar ao tempo que levou
+#format está sendo usado para a formatação da string e mostrar o tempo de execução
 
 '''
 Posso tirar como estatistica quantos emails se reperem 
