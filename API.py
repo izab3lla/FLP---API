@@ -31,7 +31,7 @@ try:
         df['body']  = df['body'].str.replace('\n', ' ', regex=False).str.strip() #remove quebras de linha e espaços em branco no início e no fim das strings
 
         df = df.sort_values(by=['postId', 'id']) #ordena o arquivo csv pelas colunas postId e id
-        df.to_csv('comments.csv', index=False) #salva o arquivo csv limpo e ordenado
+        df.to_csv('comments.csv', index=False) #salva o arquivo csv limpo e ordenado/ to_csv salva o dataframe em um arquivo csv
    
     print("==============================================")
     print("======= arquivo csv criado com sucesso =======")
@@ -42,7 +42,7 @@ except UnicodeDecodeError:
 
 #time.time pega o tempo atual em segundos
 final = time.time()
-print("Tempo de execução: {} segundos".format(final - inicio)) #pega o tempo final e subtrai pelo tempo inicial para chegar ao tempo que levou
+print("Tempo de execução: {:.2f} segundos".format(final - inicio)) #pega o tempo final e subtrai pelo tempo inicial para chegar ao tempo que levou
 #format está sendo usado para a formatação da string e mostrar o tempo de execução
 
 '''
