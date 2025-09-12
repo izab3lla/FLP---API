@@ -14,7 +14,7 @@
 - Salvar dados como arquivo CSV
 - Estatísticas usando Pandas
 - Gráficos com Matplotlib
-- cálculo de tempo de execução
+- Cálculo de tempo de execução
 
 ## ⚡ Como rodar o projeto
 
