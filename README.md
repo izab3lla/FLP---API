@@ -1,4 +1,4 @@
-#  API - JASONplaceholder 
+# 🔑  API - JASONplaceholder 
 
 ## 🛠️ Tecnologias utilizadas
 
@@ -6,12 +6,13 @@
 - Pandas
 - Matplotlib
 - Requests
-- CSV (biblioteca nativa do Python)
+- CSV 
 - Time 
 
 ## 🚀 Funcionalidades
-**Consumir a API**
-**Salvar CSV**
-**Estatísticas com Pandas**
-**Gráficos com Matplotlib**
-**Tempo de execução**
+- Consumir a API
+- Salvar CSV
+- Estatísticas com Pandas
+- Gráficos com Matplotlib
+- Tempo de execução
+
