@@ -1,6 +1,4 @@
 import matplotlib.pyplot as plt
-import pandas as pd
-from API import df
 from Estatisticas import quantidade_postId, emails_unicos
 
 #gera o grafico com a quantidade de comentarios por postId
