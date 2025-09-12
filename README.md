@@ -19,10 +19,12 @@
 ## ⚡ Como rodar o projeto
 '''bash
 1. Clone o repositório:
+
 git clone <URL_DO_REPOSITORIO>
 
 cd FLP--API
 
 2. Instale as dependências:
+
 pip install requests pandas matplotlib
-'''bash
+'''
