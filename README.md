@@ -2,7 +2,7 @@
 
 ## 🛠️ Tecnologias utilizadas
 
-- Python 3.10+
+- Python
 - Pandas
 - Matplotlib
 - Requests
@@ -11,10 +11,10 @@
 
 ## 🚀 Funcionalidades
 - Consumir a API
-- Salvar CSV
-- Estatísticas com Pandas
+- Salvar dados como arquivo CSV
+- Estatísticas usando Pandas
 - Gráficos com Matplotlib
-- Tempo de execução
+- cálculo de tempo de execução
 
 ## ⚡ Como rodar o projeto
 ```bash
