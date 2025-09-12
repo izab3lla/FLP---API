@@ -17,6 +17,7 @@
 - cálculo de tempo de execução
 
 ## ⚡ Como rodar o projeto
+
 ```bash
 1. Clone o repositório:
 
@@ -28,3 +29,4 @@ cd FLP--API
 
 pip install requests pandas matplotlib
 ```
+
