@@ -21,7 +21,7 @@
 ```bash
 1. Clone o repositório:
 
-git clone <URL_DO_REPOSITORIO>
+git clone <https://github.com/izab3lla/FLP---API.git>
 
 cd FLP--API
 
